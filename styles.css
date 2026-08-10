@@ -1,0 +1,141 @@
+
+
+.stApp{
+    background-color:#F2F4F8;
+}
+
+
+
+header{
+    visibility:hidden;
+}
+
+#MainMenu{
+    visibility:hidden;
+}
+
+footer{
+    visibility:hidden;
+}
+
+
+
+h1{
+    color:#0F172A !important;
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+}
+
+h2,h3{
+    color:#334155 !important;
+}
+
+p{
+    color:#475569 !important;
+}
+
+
+
+section[data-testid="stSidebar"]{
+    background:#1E293B;
+}
+
+section[data-testid="stSidebar"] *{
+    color:white !important;
+}
+
+
+
+div[data-testid="metric-container"]{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    border:1px solid #CBD5E1;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+}
+
+
+
+div[data-testid="metric-container"] label{
+
+    color:#64748B !important;
+
+}
+
+
+
+div[data-testid="metric-container"] div{
+
+    color:#0F172A !important;
+
+}
+
+
+
+.stButton > button {
+    width: 220px !important;
+    height: 55px !important;
+
+    background: #1E3A8A !important;   
+    color: #FFFFFF !important;        
+
+    font-size: 18px !important;
+    font-weight: bold !important;
+
+    border-radius: 12px !important;
+    border: none !important;
+
+    transition: 0.3s;
+}
+
+
+.stButton > button p,
+.stButton > button span,
+.stButton > button div {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:hover {
+    background: #2563EB !important;
+    color: white !important;
+}
+
+
+section[data-testid="stFileUploader"]{
+
+    background:white;
+
+    border:2px dashed #2563EB;
+
+    border-radius:15px;
+
+    padding:18px;
+
+}
+
+/* ==========================
+Images
+========================== */
+
+img{
+
+    border-radius:15px;
+
+}
+
+/* ==========================
+Success Box
+========================== */
+
+div[data-testid="stAlert"]{
+
+    border-radius:15px;
+
+}

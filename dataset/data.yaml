@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['Core-detection-new']
+
+roboflow:
+  workspace: kripesh-kr
+  project: core-detection-new
+  version: 1
+  license: Private
+  url: https://app.roboflow.com/kripesh-kr/core-detection-new/1
