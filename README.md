@@ -346,4 +346,4 @@ Also, once you deploy it, we can add this near the top:
 ```markdown
 ## 🌐 Live Demo
 
-[**Launch GeoCoreAI →**](YOUR_STREAMLIT_URL)
+[![Open GeoCoreAI](https://img.shields.io/badge/Live%20Demo-GeoCoreAI-brightgreen?style=for-the-badge)](https://geocoreai-rqd-gsi-zssvfdhzb5jrmcsodarbaw.streamlit.app/)
