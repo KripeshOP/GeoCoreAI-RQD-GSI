@@ -1,6 +1,6 @@
 # ⛏️ GeoCoreAI — RQD & GSI
 ![image alt](https://github.com/KripeshOP/GeoCoreAI-RQD-GSI/blob/524e98a88de1cedf8e75588264fb0c59fcb91311/Screenshot%202026-08-12%20110331.png)
-![image alt]()
+
 ![image alt]()
 ### AI-Assisted Drill Core Analysis, RQD Estimation & GSI Characterization
 
@@ -15,7 +15,7 @@ The application is implemented as an interactive **Streamlit web application** a
 ---
 
 ## 🚀 Key Features
-
+![image alt](https://github.com/KripeshOP/GeoCoreAI-RQD-GSI/blob/3b2a626242e992dda54c8b89990bf10aee251f59/Screenshot%202026-08-12%20110346.png)
 ### 🔍 Automated Core-Piece Detection
 
 A custom-trained YOLO11 model detects individual drill-core pieces from tray images.
