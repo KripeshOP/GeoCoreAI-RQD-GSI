@@ -1,5 +1,5 @@
 # ⛏️ GeoCoreAI — RQD & GSI
-![image alt]()
+![image alt](https://github.com/KripeshOP/GeoCoreAI-RQD-GSI/blob/524e98a88de1cedf8e75588264fb0c59fcb91311/Screenshot%202026-08-12%20110331.png)
 ![image alt]()
 ![image alt]()
 ### AI-Assisted Drill Core Analysis, RQD Estimation & GSI Characterization
