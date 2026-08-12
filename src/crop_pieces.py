@@ -8,12 +8,14 @@ from src.filter_boxes import filter_boxes
 def crop_pieces(image_path="temp/input.jpg"):
 
   
-    model = YOLO("runs/detect/runs/core_detection_v2/weights/best.pt")
+    model = YOLO(
+    "runs/detect/runs/detect/core_detection_v3/weights/best.pt"
+)
 
  
     results = model.predict(
         source=image_path,
-        conf=0.65,
+        conf=0.25,
         iou=0.40,
         save=False,
         verbose=False

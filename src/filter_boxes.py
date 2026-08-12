@@ -1,124 +1,146 @@
 import cv2
 
-def box_inside(boxA, boxB, threshold=0.9):
+
+def box_area(box):
     """
-    Returns True if boxA is almost completely inside boxB
+    Calculate bounding-box area.
     """
 
-    ax1, ay1, ax2, ay2 = boxA
-    bx1, by1, bx2, by2 = boxB
+    x1, y1, x2, y2 = box
 
-    inter_x1 = max(ax1, bx1)
-    inter_y1 = max(ay1, by1)
-    inter_x2 = min(ax2, bx2)
-    inter_y2 = min(ay2, by2)
-
-    inter_area = max(0, inter_x2 - inter_x1) * max(0, inter_y2 - inter_y1)
-
-    areaA = (ax2 - ax1) * (ay2 - ay1)
-
-    if areaA == 0:
-        return False
-
-    return inter_area / areaA > threshold
+    return max(0, x2 - x1) * max(0, y2 - y1)
 
 
-def filter_boxes(boxes):
+def filter_boxes(
+    boxes,
+    confidence_threshold=0.25,
+    nms_threshold=0.40,
+    min_area=300
+):
+    """
+    Clean YOLO detections without aggressively removing
+    valid drill-core pieces.
 
-    bboxes = []
+    Parameters
+    ----------
+    boxes:
+        YOLO detection boxes.
+
+    confidence_threshold:
+        Minimum confidence accepted.
+
+    nms_threshold:
+        IoU threshold used for duplicate suppression.
+
+    min_area:
+        Minimum bounding-box area in pixels.
+
+    Returns
+    -------
+    list
+        Filtered YOLO boxes.
+    """
+
+    candidate_boxes = []
     scores = []
 
-    # -------------------------
-    # Step 1: Remove tiny and square boxes
-    # -------------------------
-
-    filtered_boxes = []
+    # =====================================================
+    # STEP 1 - BASIC FILTERING
+    # =====================================================
 
     for box in boxes:
 
         x1, y1, x2, y2 = box.xyxy[0].tolist()
 
-        conf = float(box.conf[0])
+        confidence = float(
+            box.conf[0]
+        )
 
-        w = x2 - x1
-        h = y2 - y1
+        width = x2 - x1
+        height = y2 - y1
 
-        area = w * h
+        area = width * height
 
-        if area < 300:
+        # -------------------------------------------------
+        # Confidence filter
+        # -------------------------------------------------
+
+        if confidence < confidence_threshold:
             continue
 
-        aspect = max(w, h) / max(1, min(w, h))
+        # -------------------------------------------------
+        # Very tiny detection filter
+        # -------------------------------------------------
 
-        if aspect < 1.3:
+        if area < min_area:
             continue
 
-        filtered_boxes.append(box)
+        # -------------------------------------------------
+        # Invalid geometry
+        # -------------------------------------------------
 
-    # -------------------------
-    # Step 2: Remove nested boxes
-    # -------------------------
+        if width <= 0 or height <= 0:
+            continue
 
-    final_boxes = []
+        candidate_boxes.append(box)
 
-    for i, box1 in enumerate(filtered_boxes):
+        scores.append(confidence)
 
-        x1, y1, x2, y2 = box1.xyxy[0].tolist()
+    # =====================================================
+    # STEP 2 - NMS
+    # =====================================================
 
-        remove = False
+    if not candidate_boxes:
 
-        for j, box2 in enumerate(filtered_boxes):
-
-            if i == j:
-                continue
-
-            xx1, yy1, xx2, yy2 = box2.xyxy[0].tolist()
-
-            if box_inside(
-                (x1, y1, x2, y2),
-                (xx1, yy1, xx2, yy2)
-            ):
-                remove = True
-                break
-
-        if not remove:
-            final_boxes.append(box1)
-
-    # -------------------------
-    # Step 3: OpenCV NMS
-    # -------------------------
+        return []
 
     bboxes = []
-    scores = []
 
-    for box in final_boxes:
+    for box in candidate_boxes:
 
         x1, y1, x2, y2 = box.xyxy[0].tolist()
 
-        conf = float(box.conf[0])
-
-        bboxes.append([
-            int(x1),
-            int(y1),
-            int(x2 - x1),
-            int(y2 - y1)
-        ])
-
-        scores.append(conf)
+        bboxes.append(
+            [
+                int(x1),
+                int(y1),
+                int(x2 - x1),
+                int(y2 - y1)
+            ]
+        )
 
     indices = cv2.dnn.NMSBoxes(
         bboxes,
         scores,
-        score_threshold=0.6,
-        nms_threshold=0.5
+        score_threshold=confidence_threshold,
+        nms_threshold=nms_threshold
     )
 
-    output = []
+    # =====================================================
+    # STEP 3 - RETURN FINAL BOXES
+    # =====================================================
 
-    if len(indices) > 0:
+    if len(indices) == 0:
 
-        for i in indices.flatten():
+        return []
 
-            output.append(final_boxes[i])
+    final_boxes = []
 
-    return output
+    for index in indices.flatten():
+
+        final_boxes.append(
+            candidate_boxes[index]
+        )
+
+    # =====================================================
+    # SORT TOP-TO-BOTTOM / LEFT-TO-RIGHT
+    # =====================================================
+
+    final_boxes.sort(
+        key=lambda box: (
+            float(box.xyxy[0][1]),
+            float(box.xyxy[0][0])
+        )
+    )
+
+    return final_boxes

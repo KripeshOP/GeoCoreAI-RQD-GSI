@@ -1,25 +1,30 @@
-
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
-*.pyd
 
-
+# Virtual environments
 venv/
-.env
+.venv/
+env/
+ENV/
 
+# Generated files
+temp/
+output/
 
+# Streamlit
 .streamlit/secrets.toml
 
+# Jupyter
+.ipynb_checkpoints/
 
-output/pieces/
-output/annotated.jpg
-temp/
-
-runs/detect/train/
-runs/detect/val/
-runs/detect/predict/
-
-
+# OS
 .DS_Store
 Thumbs.db
+
+# IDE
+.vscode/
+
+# Logs
+*.log

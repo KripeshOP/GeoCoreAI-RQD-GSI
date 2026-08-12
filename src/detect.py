@@ -1,6 +1,7 @@
 from ultralytics import YOLO
-
-model = YOLO("runs/detect/runs/core_detection_v2/weights/best.pt")
+model = YOLO(
+    "runs/detect/runs/detect/core_detection_v3/weights/best.pt"
+)
 
 results = model.predict(
     source="temp/input.jpg",

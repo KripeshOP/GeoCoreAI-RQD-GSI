@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['core-piece']
+
+roboflow:
+  workspace: kripesh-kr
+  project: core_piece
+  version: 1
+  license: Private
+  url: https://app.roboflow.com/kripesh-kr/core_piece/1
