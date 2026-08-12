@@ -1,5 +1,7 @@
 # ⛏️ GeoCoreAI — RQD & GSI
-![image alt](src/Screenshot 2026-08-12 110331.png)
+![image alt]()
+![image alt]()
+![image alt]()
 ### AI-Assisted Drill Core Analysis, RQD Estimation & GSI Characterization
 
 GeoCoreAI is a computer-vision-based drill core analysis system developed for automated analysis of drill-core tray images.
